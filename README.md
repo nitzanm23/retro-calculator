@@ -2,7 +2,7 @@
 
 <div align="center">
 
-  <img src="./public/brand/mark.svg" alt="NM-79 Retro Calculator logo" width="120" />
+  <img src="./public/brand/mark.svg" alt="NM-79 Retro Calculator logo" width="140" />
 
   <h1>🧮 NM-79 Retro Calculator</h1>
 
