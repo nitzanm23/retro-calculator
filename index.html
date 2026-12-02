@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    NM-79 Retro Calculator: page (portfolio demo).
+    Sections: Header, Calculator, Paper tape, Footer, Shortcuts dialog.
+    The markup works on its own; src/main.js adds the behavior.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An 80s-style desk calculator with a seven-segment LCD, a printing paper tape, memory keys, and keyboard support. Works offline. Built with Vite and vanilla JavaScript."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#1a1b1e" />
+    <meta name="color-scheme" content="dark light" />
+
+    <title>NM-79 Retro Calculator | Desk Calculator with Paper Tape</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link
+      rel="canonical"
+      href="https://nitzanm23.github.io/retro-calculator/"
+    />
+
+    <!-- Home screen install (Android, iOS); the manifest link is added by vite-plugin-pwa -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X); these require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NM-79 Retro Calculator" />
+    <meta
+      property="og:title"
+      content="NM-79 Retro Calculator | Desk Calculator with Paper Tape"
+    />
+    <meta
+      property="og:description"
+      content="An 80s-style desk calculator with a seven-segment LCD, a printing paper tape, memory keys, and keyboard support. Works offline. Built with Vite and vanilla JavaScript."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/retro-calculator/"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/retro-calculator/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The retro calculator on desktop and phone, with its LCD and paper tape, next to the project name"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Apply the finish before the first paint (saved choice, else the system scheme) -->
+    <script>
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem("retro-calculator:settings:v1"),
+        )?.finish;
+        document.documentElement.dataset.finish =
+          saved === "graphite" || saved === "cream"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "cream"
+              : "graphite";
+      } catch {
+        document.documentElement.dataset.finish = "graphite";
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- ========== HEADER ========== -->
+    <header class="masthead">
+      <a
+        class="masthead__brand"
+        href="./"
+        aria-label="NM-79 Retro Calculator home"
+      >
+        <img src="/brand/mark.svg" width="32" height="32" alt="" />
+        <span>NM-79 <strong>Retro Calculator</strong></span>
+      </a>
+      <div class="masthead__actions">
+        <a class="chip chip--tape" href="#tape">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 16H8" />
+            <path d="M14 8H8" />
+            <path d="M16 12H8" />
+            <path
+              d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"
+            />
+          </svg>
+          Tape
+        </a>
+        <button class="chip" type="button" data-open="shortcuts">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 8h.01" />
+            <path d="M12 12h.01" />
+            <path d="M14 8h.01" />
+            <path d="M16 12h.01" />
+            <path d="M18 8h.01" />
+            <path d="M6 8h.01" />
+            <path d="M7 16h10" />
+            <path d="M8 12h.01" />
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+          </svg>
+          <span>Shortcuts</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="desk">
+      <h1 class="visually-hidden">NM-79 Retro Calculator</h1>
+
+      <!-- ========== CALCULATOR ========== -->
+      <section class="device" aria-label="Calculator">
+        <div class="device__top">
+          <p class="device__brand">
+            <span class="device__model">NM-79</span>
+            <span class="device__type">Electronic calculator</span>
+          </p>
+          <div class="solar" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="lcd" role="group" aria-label="Display">
+          <div class="lcd__status">
+            <span class="lcd__flag" data-flag="memory" hidden>M</span>
+            <span class="lcd__flag" data-flag="error" hidden>E</span>
+            <span class="lcd__expression" data-expression></span>
+          </div>
+          <div class="lcd__number">
+            <span class="lcd__ghost" aria-hidden="true"
+              >8.8.8.8.8.8.8.8.8.8.8.8.8.</span
+            >
+            <output class="lcd__value" id="display" aria-label="Display value"
+              >0</output
+            >
+          </div>
+        </div>
+
+        <div class="device__switches">
+          <button
+            class="switch"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            data-setting="sound"
+          >
+            <span class="switch__label">Key sound</span>
+            <span class="switch__track" aria-hidden="true"><span></span></span>
+            <span class="switch__state" data-state-text>Off</span>
+          </button>
+          <button
+            class="switch"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            data-setting="finish"
+          >
+            <span class="switch__label">Cream finish</span>
+            <span class="switch__track" aria-hidden="true"><span></span></span>
+            <span class="switch__state" data-state-text>Off</span>
+          </button>
+        </div>
+
+        <div class="keypad" role="group" aria-label="Keys">
+          <button
+            class="key key--memory"
+            type="button"
+            data-key="mc"
+            aria-label="MC, memory clear"
+          >
+            MC
+          </button>
+          <button
+            class="key key--memory"
+            type="button"
+            data-key="mr"
+            aria-label="MR, memory recall"
+          >
+            MR
+          </button>
+          <button
+            class="key key--memory"
+            type="button"
+            data-key="m-"
+            aria-label="M minus, subtract from memory"
+          >
+            M−
+          </button>
+          <button
+            class="key key--memory"
+            type="button"
+            data-key="m+"
+            aria-label="M plus, add to memory"
+          >
+            M+
+          </button>
+
+          <button
+            class="key key--clear"
+            type="button"
+            data-key="clear"
+            aria-label="AC, all clear"
+          >
+            AC
+          </button>
+          <button
+            class="key key--function"
+            type="button"
+            data-key="neg"
+            aria-label="Plus or minus"
+          >
+            ±
+          </button>
+          <button
+            class="key key--function"
+            type="button"
+            data-key="%"
+            aria-label="Percent"
+          >
+            %
+          </button>
+          <button
+            class="key key--operator"
+            type="button"
+            data-key="/"
+            aria-label="Divide"
+          >
+            ÷
+          </button>
+
+          <button class="key" type="button" data-key="7">7</button>
+          <button class="key" type="button" data-key="8">8</button>
+          <button class="key" type="button" data-key="9">9</button>
+          <button
+            class="key key--operator"
+            type="button"
+            data-key="*"
+            aria-label="Multiply"
+          >
+            ×
+          </button>
+
+          <button class="key" type="button" data-key="4">4</button>
+          <button class="key" type="button" data-key="5">5</button>
+          <button class="key" type="button" data-key="6">6</button>
+          <button
+            class="key key--operator"
+            type="button"
+            data-key="-"
+            aria-label="Minus"
+          >
+            −
+          </button>
+
+          <button class="key" type="button" data-key="1">1</button>
+          <button class="key" type="button" data-key="2">2</button>
+          <button class="key" type="button" data-key="3">3</button>
+          <button
+            class="key key--operator"
+            type="button"
+            data-key="+"
+            aria-label="Plus"
+          >
+            +
+          </button>
+
+          <button class="key" type="button" data-key="0">0</button>
+          <button
+            class="key"
+            type="button"
+            data-key="."
+            aria-label="Decimal point"
+          >
+            .
+          </button>
+          <button
+            class="key key--function"
+            type="button"
+            data-key="back"
+            aria-label="Backspace"
+          >
+            ⌫
+          </button>
+          <button
+            class="key key--equals"
+            type="button"
+            data-key="="
+            aria-label="Equals"
+          >
+            =
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== PAPER TAPE ========== -->
+      <section class="tape" id="tape" aria-labelledby="tape-title">
+        <div class="tape__header">
+          <h2 id="tape-title">Paper tape</h2>
+          <div class="tape__actions">
+            <button
+              class="icon-button"
+              type="button"
+              data-tape="copy"
+              aria-label="Copy tape"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path
+                  d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                />
+              </svg>
+            </button>
+            <button
+              class="icon-button"
+              type="button"
+              data-tape="tear"
+              aria-label="Tear off the tape"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="6" cy="6" r="3" />
+                <path d="M8.12 8.12 12 12" />
+                <path d="M20 4 8.12 15.88" />
+                <circle cx="6" cy="18" r="3" />
+                <path d="M14.8 14.8 20 20" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="tape__slot" aria-hidden="true"></div>
+        <div class="tape__paper">
+          <ol
+            class="tape__roll"
+            data-roll
+            aria-label="Calculations, newest first"
+          ></ol>
+          <p class="tape__empty" data-empty>
+            Results print here. Select a result to use it again.
+          </p>
+        </div>
+      </section>
+
+      <!-- Results, errors, and memory changes for screen readers -->
+      <p class="visually-hidden" role="status" data-announce></p>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <p>Retro calculator · Portfolio demonstration</p>
+      <p>
+        &copy; <span data-year>2026</span> NM-79 Retro Calculator. Built by
+        <a
+          class="footer__credit"
+          href="https://nm-dev.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m18 16 4-4-4-4" />
+            <path d="m6 8-4 4 4 4" />
+            <path d="m14.5 4-5 16" /></svg
+          >&nbsp;NM Dev.</a
+        >
+      </p>
+    </footer>
+
+    <!-- ========== SHORTCUTS DIALOG ========== -->
+    <dialog class="dialog" id="shortcuts" aria-labelledby="shortcuts-title">
+      <div class="dialog__header">
+        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+        <button class="icon-button" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <dl class="shortcuts">
+        <div>
+          <dt><kbd>0</kbd> to <kbd>9</kbd>, <kbd>.</kbd></dt>
+          <dd>Type a number</dd>
+        </div>
+        <div>
+          <dt><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd></dt>
+          <dd>Operators</dd>
+        </div>
+        <div>
+          <dt><kbd>Enter</kbd> or <kbd>=</kbd></dt>
+          <dd>Equals (press again to repeat)</dd>
+        </div>
+        <div>
+          <dt><kbd>%</kbd></dt>
+          <dd>Percent</dd>
+        </div>
+        <div>
+          <dt><kbd>F9</kbd> or <kbd>N</kbd></dt>
+          <dd>Plus or minus</dd>
+        </div>
+        <div>
+          <dt><kbd>Backspace</kbd></dt>
+          <dd>Delete the last digit</dd>
+        </div>
+        <div>
+          <dt><kbd>Delete</kbd></dt>
+          <dd>Clear the number (C)</dd>
+        </div>
+        <div>
+          <dt><kbd>Esc</kbd></dt>
+          <dd>Clear everything (AC)</dd>
+        </div>
+        <div>
+          <dt><kbd>M</kbd> / <kbd>Shift</kbd> <kbd>M</kbd></dt>
+          <dd>M+ / M−</dd>
+        </div>
+        <div>
+          <dt><kbd>R</kbd> / <kbd>Shift</kbd> <kbd>R</kbd></dt>
+          <dd>MR / MC</dd>
+        </div>
+        <div>
+          <dt><kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>Ctrl</kbd> <kbd>V</kbd></dt>
+          <dd>Copy the display / paste a number</dd>
+        </div>
+      </dl>
+    </dialog>
+
+    <!-- Short messages such as "Tape copied" -->
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <!-- Project script (bundled by Vite) -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

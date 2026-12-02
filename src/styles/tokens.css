@@ -1,0 +1,99 @@
+/**
+ * NM-79 Retro Calculator: design tokens.
+ *
+ * Two finishes, like the two colors a desk calculator was sold in: graphite (dark) and cream
+ * (light). The script in index.html sets data-finish before the first paint: the saved choice, or
+ * the system color scheme.
+ */
+
+/* ========== FONTS ========== */
+@font-face {
+  font-family: "DSEG7 Classic";
+  src: url("../assets/fonts/DSEG7Classic-BoldItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+}
+
+/* ========== GRAPHITE FINISH ========== */
+:root,
+:root[data-finish="graphite"] {
+  color-scheme: dark;
+  --font-ui: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-print: "IBM Plex Mono", ui-monospace, monospace;
+  --font-lcd: "DSEG7 Classic", ui-monospace, monospace;
+
+  --page: #141517;
+  --page-glow: #2a2620;
+  --text: #ece8df;
+  --muted: #a8a397;
+  --line: rgb(255 255 255 / 10%);
+  --surface: #1f2023;
+  --focus: #f2a93b;
+
+  --body-top: #35373c;
+  --body-bottom: #26272b;
+  --body-edge: #141518;
+  --body-text: #c9c4b8;
+  --plate: #1c1d20;
+
+  --key-digit: #3c3e44;
+  --key-digit-text: #f2eee6;
+  --key-function: #55585f;
+  --key-function-text: #f2eee6;
+  --key-memory: #2e3034;
+  --key-memory-text: #c9c4b8;
+  --key-operator: #8b6a45;
+  --key-operator-text: #fff4e4;
+  --key-equals: #f2a93b;
+  --key-equals-text: #231a0d;
+  --key-clear: #c8452f;
+  --key-clear-text: #fff;
+
+  --lcd-top: #c3cdaa;
+  --lcd-bottom: #a6b28d;
+  --lcd-ink: #1c2317;
+
+  --paper: #f7f3e9;
+  --paper-ink: #2b2a27;
+  --paper-muted: #8a857a;
+
+  --radius-device: 30px;
+  --radius-key: 12px;
+  --shadow-device:
+    0 2px 0 rgb(255 255 255 / 6%) inset, 0 -3px 0 rgb(0 0 0 / 35%) inset,
+    0 14px 0 -4px var(--body-edge), 0 40px 80px -20px rgb(0 0 0 / 70%),
+    0 18px 40px rgb(0 0 0 / 35%);
+}
+
+/* ========== CREAM FINISH ========== */
+:root[data-finish="cream"] {
+  color-scheme: light;
+  --page: #e9e3d6;
+  --page-glow: #fff8ea;
+  --text: #2a2620;
+  --muted: #6b6457;
+  --line: rgb(0 0 0 / 10%);
+  --surface: #f6f1e6;
+  --focus: #b4581c;
+
+  --body-top: #f1ead9;
+  --body-bottom: #ddd4bf;
+  --body-edge: #b8ad94;
+  --body-text: #6b6457;
+  --plate: #cfc5ad;
+
+  --key-digit: #fbf8f1;
+  --key-digit-text: #2a2620;
+  --key-function: #d8cfba;
+  --key-function-text: #2a2620;
+  --key-memory: #e6dcc6;
+  --key-memory-text: #5c5548;
+  --key-operator: #6d5a45;
+  --key-operator-text: #fff7ea;
+
+  --shadow-device:
+    0 2px 0 rgb(255 255 255 / 70%) inset, 0 -3px 0 rgb(0 0 0 / 8%) inset,
+    0 14px 0 -4px var(--body-edge), 0 40px 80px -24px rgb(80 60 30 / 45%),
+    0 18px 40px rgb(80 60 30 / 18%);
+}

@@ -1,0 +1,43 @@
+{
+  "name": "retro-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An 80s-style desk calculator with a seven-segment LCD, a printing paper tape, and memory keys, built with Vite and vanilla JavaScript.",
+  "license": "MIT",
+  "author": "NM Dev · Nitzan Mizrachi (https://nm-dev.com)",
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/verify-build.mjs",
+    "test": "vitest run",
+    "preview": "vite preview --host 0.0.0.0",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm test",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^16.5.0",
+    "happy-dom": "^20.14.6",
+    "prettier": "^3.10.1",
+    "vite": "^7.3.8",
+    "vite-plugin-pwa": "^1.3.0",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.6"
+    }
+  }
+}

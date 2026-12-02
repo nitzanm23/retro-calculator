@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NM-79 Retro Calculator">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3c41"/>
+      <stop offset="1" stop-color="#232427"/>
+    </linearGradient>
+    <linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c3cdaa"/>
+      <stop offset="1" stop-color="#a8b48f"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#body)"/>
+  <rect x="9" y="9" width="46" height="18" rx="4" fill="url(#lcd)"/>
+  <g fill="#1f261a">
+    <rect x="34.5" y="11.5" width="6.5" height="2.2" rx="1"/>
+    <rect x="39.8" y="12.5" width="2.2" height="5.3" rx="1"/>
+    <rect x="39.8" y="18.2" width="2.2" height="5.3" rx="1"/>
+    <rect x="45.5" y="11.5" width="6.5" height="2.2" rx="1"/>
+    <rect x="50.8" y="12.5" width="2.2" height="5.3" rx="1"/>
+    <rect x="50.8" y="18.2" width="2.2" height="5.3" rx="1"/>
+    <rect x="45.5" y="22.3" width="6.5" height="2.2" rx="1"/>
+    <rect x="44.5" y="12.5" width="2.2" height="5.3" rx="1"/>
+    <rect x="45.5" y="16.9" width="6.5" height="2.2" rx="1"/>
+  </g>
+  <rect x="9" y="32" width="13" height="10" rx="3" fill="#4b4e55"/>
+  <rect x="25.5" y="32" width="13" height="10" rx="3" fill="#4b4e55"/>
+  <rect x="42" y="32" width="13" height="10" rx="3" fill="#8b6a45"/>
+  <rect x="9" y="45" width="13" height="10" rx="3" fill="#4b4e55"/>
+  <rect x="25.5" y="45" width="13" height="10" rx="3" fill="#4b4e55"/>
+  <rect x="42" y="45" width="13" height="10" rx="3" fill="#f2a93b"/>
+</svg>

@@ -1,0 +1,379 @@
+/**
+ * NM-79 Retro Calculator: the calculator.
+ *
+ * The body with its brand plate and solar cells, the LCD with faint unlit segments behind the
+ * digits, the slide switches, and the keys, which travel down when pressed.
+ */
+
+/* ========== BODY ========== */
+.device {
+  position: relative;
+  flex: none;
+  width: min(100%, 410px);
+  padding: 22px 22px 26px;
+  border-radius: var(--radius-device);
+  background:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 5%),
+      transparent 18%,
+      transparent 82%,
+      rgb(0 0 0 / 8%)
+    ),
+    linear-gradient(180deg, var(--body-top), var(--body-bottom));
+  box-shadow: var(--shadow-device);
+}
+
+/* A fine brushed texture, kept very faint */
+.device::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 1.2%) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+}
+
+/* ========== BRAND PLATE AND SOLAR CELLS ========== */
+.device__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.device__brand {
+  display: grid;
+  color: var(--body-text);
+  line-height: 1.15;
+}
+
+.device__model {
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.device__type {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.solar {
+  display: grid;
+  grid-template-columns: repeat(4, 22px);
+  gap: 2px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--plate);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 45%);
+}
+
+.solar span {
+  height: 22px;
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 16%), transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 5px,
+      rgb(205 170 110 / 25%) 5px 6px
+    ),
+    #2a2125;
+}
+
+/* ========== LCD ========== */
+.lcd {
+  container-type: inline-size;
+  padding: 10px 14px 12px;
+  border: 6px solid var(--plate);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--lcd-top), var(--lcd-bottom));
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / 35%),
+    inset 0 -1px 0 rgb(255 255 255 / 25%),
+    0 1px 0 rgb(255 255 255 / 8%);
+  color: var(--lcd-ink);
+}
+
+.lcd__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  font-family: var(--font-print);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.lcd__flag {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--lcd-ink);
+  color: var(--lcd-top);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lcd__expression {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0.75;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+/* The digits sit on top of every segment drawn faintly, as on an unlit LCD */
+.lcd__number {
+  position: relative;
+  margin-top: 4px;
+  font-family: var(--font-lcd);
+  font-size: min(8.6cqi, 2.6rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.lcd__ghost {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+}
+
+/* Power on: every segment lights for a moment, then the display settles on 0 */
+.lcd.is-booting .lcd__ghost {
+  animation: lcd-boot-ghost 0.9s ease-out both;
+}
+
+.lcd.is-booting .lcd__value {
+  animation: lcd-boot-value 0.9s steps(1) both;
+}
+
+@keyframes lcd-boot-ghost {
+  0%,
+  40% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0.07;
+  }
+}
+
+@keyframes lcd-boot-value {
+  0%,
+  55% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.lcd__value {
+  position: relative;
+  display: block;
+  text-shadow: 1px 2px 2px rgb(0 0 0 / 18%);
+}
+
+.lcd__value.is-blink {
+  animation: lcd-blink 0.12s steps(1);
+}
+
+@keyframes lcd-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ========== SLIDE SWITCHES ========== */
+.device__switches {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 4px 14px;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--body-text);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.switch__track {
+  position: relative;
+  width: 34px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--plate);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 55%);
+}
+
+.switch__track span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #8d9097, #5a5d63);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 25%) inset,
+    0 2px 3px rgb(0 0 0 / 40%);
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease;
+}
+
+.switch[aria-checked="true"] .switch__track span {
+  transform: translateX(15px);
+  background: linear-gradient(180deg, #f7bb55, #d98a1f);
+}
+
+.switch__state {
+  min-width: 2.2em;
+  opacity: 0.75;
+}
+
+/* ========== KEYPAD ========== */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.key {
+  --face: var(--key-digit);
+  position: relative;
+  height: 58px;
+  border: 0;
+  border-radius: var(--radius-key);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 14%), transparent 55%),
+    var(--face);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    inset 0 -2px 0 rgb(0 0 0 / 18%),
+    0 4px 0 color-mix(in srgb, var(--face), #000 45%),
+    0 9px 14px rgb(0 0 0 / 30%);
+  color: var(--key-digit-text);
+  font-size: 1.375rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease,
+    filter 0.15s ease;
+}
+
+.key:hover {
+  filter: brightness(1.08);
+}
+
+/* Pressed by mouse, touch, or the keyboard (.is-pressed) */
+.key:active,
+.key.is-pressed {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    inset 0 -1px 0 rgb(0 0 0 / 18%),
+    0 1px 0 color-mix(in srgb, var(--face), #000 45%),
+    0 3px 6px rgb(0 0 0 / 30%);
+}
+
+.key--memory {
+  --face: var(--key-memory);
+  height: 40px;
+  color: var(--key-memory-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.key--function {
+  --face: var(--key-function);
+  color: var(--key-function-text);
+}
+
+.key--operator {
+  --face: var(--key-operator);
+  color: var(--key-operator-text);
+  font-size: 1.625rem;
+}
+
+.key--equals {
+  --face: var(--key-equals);
+  color: var(--key-equals-text);
+  font-size: 1.625rem;
+}
+
+.key--clear {
+  --face: var(--key-clear);
+  color: var(--key-clear-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .device {
+    padding: 18px 16px 22px;
+    border-radius: 26px;
+  }
+
+  .keypad {
+    gap: 10px;
+  }
+
+  .key {
+    height: 54px;
+  }
+
+  .key--memory {
+    height: 36px;
+  }
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  .key,
+  .switch__track span {
+    transition: none;
+  }
+
+  .lcd__value.is-blink,
+  .lcd.is-booting .lcd__ghost,
+  .lcd.is-booting .lcd__value {
+    animation: none;
+  }
+}

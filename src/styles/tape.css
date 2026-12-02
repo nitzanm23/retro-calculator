@@ -1,0 +1,203 @@
+/**
+ * NM-79 Retro Calculator: paper tape.
+ *
+ * A receipt roll beside the calculator. Each result prints at the top with a short feed
+ * animation, and the roll can be torn off.
+ */
+
+/* ========== PANEL ========== */
+.tape {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: min(100%, 320px);
+  height: 640px;
+}
+
+.tape__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tape__header h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tape__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tape__actions .icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  border-color: var(--line);
+  transform: none;
+}
+
+/* ========== PRINTER SLOT ========== */
+.tape__slot {
+  position: relative;
+  z-index: 1;
+  height: 14px;
+  margin: 0 -10px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--body-top), var(--body-bottom));
+  box-shadow:
+    inset 0 -4px 0 var(--body-edge),
+    0 6px 12px rgb(0 0 0 / 30%);
+}
+
+/* ========== PAPER ========== */
+.tape__paper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: -4px 8px 0;
+  padding: 18px 18px 24px;
+  overflow-y: auto;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 12%), transparent 18px), var(--paper);
+  box-shadow: 0 18px 30px -12px rgb(0 0 0 / 45%);
+  color: var(--paper-ink);
+  font-family: var(--font-print);
+  font-size: 0.875rem;
+  scrollbar-width: thin;
+  /* A torn, zigzag bottom edge */
+  mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - 8px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
+      bottom / 12px 8px repeat-x;
+}
+
+.tape__roll {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.tape__entry {
+  padding: 10px 0;
+  border-bottom: 1px dashed rgb(0 0 0 / 14%);
+  animation: tape-feed 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Lines restored from the saved tape do not replay the feed */
+.tape__entry.is-static {
+  animation: none;
+}
+
+@keyframes tape-feed {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+.tape__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--paper-muted);
+  font-size: 0.75rem;
+}
+
+.tape__expression {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.tape__result {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--paper-ink);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: right;
+  cursor: pointer;
+}
+
+.tape__result:hover {
+  background: rgb(0 0 0 / 6%);
+}
+
+.tape__result:focus-visible {
+  outline-offset: 0;
+}
+
+.tape__use {
+  color: var(--paper-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.tape__result:hover .tape__use,
+.tape__result:focus-visible .tape__use {
+  opacity: 1;
+}
+
+.tape__empty {
+  padding-top: 24px;
+  color: var(--paper-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* The roll is torn off: it drops and tilts away */
+.tape__paper.is-tearing .tape__roll {
+  animation: tape-tear 0.5s ease-in forwards;
+}
+
+@keyframes tape-tear {
+  to {
+    opacity: 0;
+    transform: translateY(60px) rotate(-4deg);
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 899px) {
+  .tape {
+    width: min(100%, 410px);
+    height: auto;
+    scroll-margin-top: 16px;
+  }
+
+  .tape__paper {
+    min-height: 180px;
+    max-height: 420px;
+  }
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  .tape__entry,
+  .tape__paper.is-tearing .tape__roll {
+    animation: none;
+  }
+}
