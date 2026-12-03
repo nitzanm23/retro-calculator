@@ -126,7 +126,7 @@ npm test
 
 ## 🧰 Tech Stack
 
-- **Vanilla JavaScript (ES modules)** and **Vite 7**, with no UI framework
+- **Vanilla JavaScript (ES modules)** and **Vite 8**, with no UI framework
 - **CSS:** custom properties for the two finishes, container query units for the LCD, `color-mix()` for the key edges
 - **vite-plugin-pwa (Workbox):** manifest, precached app, update prompt
 - **Web APIs:** Web Audio, Clipboard, `localStorage`, native `<dialog>`, `matchMedia`
