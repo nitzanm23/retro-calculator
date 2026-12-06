@@ -60,6 +60,8 @@ export default defineConfig({
           "**/*-{cyrillic,cyrillic-ext,greek,latin-ext,vietnamese}-*.woff2",
         ],
         navigateFallback: "index.html",
+        // Files opened directly, such as sitemap.xml, come from the server, not the app shell
+        navigateFallbackDenylist: [/\/[^/?]+\.[^/?]+$/],
         cleanupOutdatedCaches: true,
       },
     }),
