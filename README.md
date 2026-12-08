@@ -106,7 +106,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **50 tests** written with [Vitest](https://vitest.dev/), the test runner built for Vite. The engine, storage, and keyboard tests run in Node; the app tests load the real page into a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom)) and press its keys:
+The project has **50 tests** written with [Vitest](https://vitest.dev/), the test runner built for Vite. The engine, storage, and keyboard tests run in Node; the app tests load the real page into a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app uses) and press its keys:
 
 ```bash
 npm test
