@@ -24,7 +24,7 @@ const OPERATORS = new Set(["+", "-", "*", "/"]);
  *
  * @typedef {object} CalculatorState
  * @property {(Operand | Operator)[]} tokens Committed numbers and operators, such as [12, "+", 7, "*"]
- * @property {string | null} entry The number on the display; null right after an operator
+ * @property {string | null} entry The number on the display, or null right after an operator
  * @property {string | null} label How a percent entry was typed, such as "10%"
  * @property {boolean} result The display shows the result of "="
  * @property {boolean} replace The next digit replaces the entry (after %, MR, or M+)
@@ -349,7 +349,7 @@ function percent(state) {
   };
 }
 
-/** ± switches the sign of the number on the display; after an operator it starts "-0". */
+/** ± switches the sign of the number on the display. After an operator it starts "-0". */
 function negate(state) {
   if (state.error) return state;
   if (state.entry === null) return { ...state, entry: "-0", replace: false };
@@ -359,7 +359,7 @@ function negate(state) {
   return { ...state, entry };
 }
 
-/** ⌫ removes the last digit of the number being typed; results cannot be edited. */
+/** ⌫ removes the last digit of the number being typed. Results cannot be edited. */
 function backspace(state) {
   if (state.error) return createState(state.memory);
   if (state.entry === null || state.result || state.replace) return state;
@@ -367,7 +367,7 @@ function backspace(state) {
   return { ...state, entry: entry === "" || entry === "-" ? "0" : entry };
 }
 
-/** C clears the number being typed; AC (a second press) clears the whole calculation. */
+/** C clears the number being typed. AC (a second press) clears the whole calculation. */
 function clear(state) {
   if (clearLabel(state) === "C")
     return { ...state, entry: "0", replace: false };

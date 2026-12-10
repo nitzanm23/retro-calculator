@@ -30,7 +30,7 @@ function write(storage, key, value) {
   try {
     storage.setItem(key, JSON.stringify(value));
   } catch {
-    // Saving is a convenience; nothing breaks without it.
+    // Saving is a convenience. Nothing breaks without it.
   }
 }
 

@@ -51,7 +51,7 @@ assert.ok(
 );
 
 // --- Service worker ---
-// The app shell answers page addresses only; sitemap.xml and other files must come from the server
+// The app shell answers page addresses only. Files like sitemap.xml must come from the server
 assert.ok(
   readFileSync("dist/sw.js", "utf8").includes("denylist"),
   "The service worker would answer sitemap.xml with the app shell",

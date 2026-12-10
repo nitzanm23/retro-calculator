@@ -3,7 +3,7 @@
  *
  * Connects the engine to the page: keys, the keyboard, copy and paste, the paper tape, memory, the
  * slide switches, the shortcuts dialog, and the status messages. The engine decides what a key
- * does; this file only feeds it input and shows the result.
+ * does. This file only feeds it input and shows the result.
  */
 
 import { createState, groupDigits, press, useNumber } from "./core/engine.js";

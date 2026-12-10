@@ -48,7 +48,7 @@ Under the look is a careful calculator. The engine is a pure state machine with 
 1. Type a calculation with the keys or your keyboard. The LCD shows the number, and the line above it shows the expression so far.
 2. Press **=** (or <kbd>Enter</kbd>). The result appears with a short blink, and the calculation prints at the top of the **paper tape**.
 3. Select a printed result to bring it back to the display, copy the whole tape, or tear it off (with Undo).
-4. Keep a running total with **M+** and **M−**; an **M** on the LCD shows that memory holds a value.
+4. Keep a running total with **M+** and **M−**. An **M** on the LCD shows that memory holds a value.
 5. Use the slide switches for a mechanical **key sound** and the **cream finish**. Your choices, memory, and tape are there the next time you open it.
 
 ---
@@ -57,13 +57,13 @@ Under the look is a careful calculator. The engine is a pure state machine with 
 
 - **Desk calculator behavior:** Operator precedence (`2 + 3 × 4 = 14`), repeated equals (`2 + 3 = =` gives 8), `2 + =` gives 4, and a second operator replaces the first.
 - **Percent as on a desk calculator:** `200 + 10%` adds 10% of 200 (220), while `200 × 10%` gives 20. The tape prints the percent as you typed it.
-- **C and AC:** The first press clears the number being typed and the key reads C; the next clears the whole calculation (AC).
+- **C and AC:** The first press clears the number being typed and the key reads C. The next clears the whole calculation (AC).
 - **Memory:** MC, MR, M−, and M+, kept after AC and after a reload.
 - **Seven-segment LCD:** 12 digits on the DSEG font, unlit segments drawn faintly behind the digits, a power-on test of every segment, and M and E indicators.
 - **Paper tape:** Up to 60 calculations with their time, newest first, printed with a feed animation. Copy the tape as text or tear it off with Undo.
 - **Keyboard and clipboard:** Every key has a shortcut (listed in the Shortcuts dialog), keys press down when typed, <kbd>Ctrl</kbd> + <kbd>C</kbd> copies the display, and <kbd>Ctrl</kbd> + <kbd>V</kbd> pastes a number such as `1,234.50`.
 - **Key sound and finishes:** A mechanical click and a printer buzz made with the Web Audio API (off by default), and graphite or cream finishes that follow the system color scheme until you choose one.
-- **Install and offline:** A PWA with maskable icons; the whole app is precached, and a new version is applied only when you choose to reload.
+- **Install and offline:** A PWA with maskable icons. The whole app is precached, and a new version is applied only when you choose to reload.
 - **Accessible:** Real buttons with clear names, a switch role on the slide switches, results and errors announced to screen readers, visible focus, and reduced motion respected.
 
 ---
@@ -74,8 +74,8 @@ Under the look is a careful calculator. The engine is a pure state machine with 
 - **A pure state machine:** `press(state, key)` returns a new state and, after =, the line to print. The DOM never decides what a key does, which is why the engine is tested without a browser.
 - **12-digit precision:** Results are rounded to 12 significant digits with `toPrecision`, which removes floating-point noise without hiding real decimals. Numbers that need more than 12 digits are an overflow error, as on a real calculator.
 - **One input path:** A click, a tap, and a key press all go through the same `press()` call and the same visual feedback, so the keyboard never behaves differently from the keys.
-- **Focus that respects both inputs:** Mouse and touch presses do not move focus, so <kbd>Enter</kbd> always means equals; a keyboard user who tabs to a key can still press it with <kbd>Enter</kbd> or <kbd>Space</kbd>.
-- **Validated saved data:** Settings, memory, and every tape line are checked when they are loaded; anything edited by hand or corrupt falls back to a default, and a blocked storage never breaks the calculator.
+- **Focus that respects both inputs:** Mouse and touch presses do not move focus, so <kbd>Enter</kbd> always means equals. A keyboard user who tabs to a key can still press it with <kbd>Enter</kbd> or <kbd>Space</kbd>.
+- **Validated saved data:** Settings, memory, and every tape line are checked when they are loaded. Anything edited by hand or corrupt falls back to a default, and a blocked storage never breaks the calculator.
 - **No flash of the wrong finish:** A tiny script in `index.html` applies the saved finish (or the system scheme) before the first paint.
 - **One origin, many projects:** Storage keys follow the `retro-calculator:<name>:v1` convention because my projects share one GitHub Pages origin.
 
@@ -106,7 +106,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-The project has **50 tests** written with [Vitest](https://vitest.dev/), the test runner built for Vite. The engine, storage, and keyboard tests run in Node; the app tests load the real page into a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app uses) and press its keys:
+The project has **50 tests** written with [Vitest](https://vitest.dev/), the test runner built for Vite. The engine, storage, and keyboard tests run in Node. The app tests load the real page into a simulated browser ([happy-dom](https://github.com/capricorn86/happy-dom), chosen over jsdom because it implements the native `<dialog>` methods `showModal()` and `close()` that the app uses) and press its keys:
 
 ```bash
 npm test

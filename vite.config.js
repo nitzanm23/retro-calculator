@@ -55,7 +55,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2,ico}"],
-        // Only the Latin font files are needed offline; other scripts fall back to system fonts
+        // Only the Latin font files are needed offline. Other scripts fall back to system fonts
         globIgnores: [
           "**/*-{cyrillic,cyrillic-ext,greek,latin-ext,vietnamese}-*.woff2",
         ],
@@ -67,7 +67,7 @@ export default defineConfig({
     }),
   ],
   build: { target: "es2022", sourcemap: false },
-  // Vitest reads this file too; UI tests opt into a simulated browser per file
+  // Vitest reads this file too. UI tests opt into a simulated browser per file
   test: {
     include: ["tests/**/*.test.js"],
     environment: "node",
