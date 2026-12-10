@@ -23,7 +23,8 @@ const OPERATORS = new Set(["+", "-", "*", "/"]);
  * @typedef {number | { value: number, label: string }} Operand
  *
  * @typedef {object} CalculatorState
- * @property {(Operand | Operator)[]} tokens Committed numbers and operators, such as [12, "+", 7, "*"]
+ * @property {(Operand | Operator)[]} tokens Committed numbers and operators, such as
+ *   [12, "+", 7, "*"]
  * @property {string | null} entry The number on the display, or null right after an operator
  * @property {string | null} label How a percent entry was typed, such as "10%"
  * @property {boolean} result The display shows the result of "="
@@ -170,7 +171,8 @@ export function groupDigits(text) {
  * Applies one key press.
  * @param {CalculatorState} state
  * @param {Key} key
- * @returns {{ state: CalculatorState, printed?: TapeLine }} the new state, and a tape line after "="
+ * @returns {{ state: CalculatorState, printed?: TapeLine }} the new state, and a tape line
+ *   after "="
  */
 export function press(state, key) {
   const next = apply(state, key);
